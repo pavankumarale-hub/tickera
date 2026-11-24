@@ -40,7 +40,8 @@ import java.util.UUID;
 @Tag(name = "Bookings", description = "Create and track ticket bookings")
 public class BookingController {
 
-    static final String BASE_PATH = "/api/v1/bookings";
+    static final String BASE_PATH    = "/api/v1/bookings";
+    private static final String NOT_FOUND_MSG = "Unknown booking ";
 
     private final CommandGateway commandGateway;
     private final BookingQueryService queryService;
@@ -111,7 +112,7 @@ public class BookingController {
     private BookingSummary requireBooking(String bookingId) {
         BookingSummary summary = queryService.findById(bookingId);
         if (summary == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Unknown booking " + bookingId);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, NOT_FOUND_MSG + bookingId);
         }
         return summary;
     }
