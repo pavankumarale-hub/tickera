@@ -26,6 +26,8 @@ import java.util.List;
 @Tag(name = "Payments", description = "Inspect payment outcomes")
 public class PaymentController {
 
+    private static final String NOT_FOUND_MSG = "Unknown payment ";
+
     private final PaymentSummaryRepository repository;
 
     public PaymentController(PaymentSummaryRepository repository) {
@@ -37,7 +39,7 @@ public class PaymentController {
     public PaymentResponse get(@PathVariable String paymentId) {
         PaymentSummary summary = repository.findById(paymentId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Unknown payment " + paymentId));
+                        HttpStatus.NOT_FOUND, NOT_FOUND_MSG + paymentId));
         return PaymentResponse.from(summary);
     }
 
