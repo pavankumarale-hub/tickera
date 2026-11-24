@@ -25,12 +25,18 @@ import static org.mockito.Mockito.verify;
 @Tag("unit")
 class NotificationListenerTest {
 
-    private static final String BOOKING_ID     = "book-1";
-    private static final String CURRENCY       = "USD";
-    private static final String EMAIL          = "EMAIL";
-    private static final String SMS            = "SMS";
-    private static final String EVENT_NAME     = "Jazz Night";
-    private static final String DECLINE_REASON = "Card declined";
+    private static final String     BOOKING_ID     = "book-1";
+    private static final String     EVENT_ID       = "evt-0";
+    private static final String     PAYMENT_ID     = "pay-1";
+    private static final String     CUSTOMER_ID    = "cust-1";
+    private static final String     CURRENCY       = "USD";
+    private static final String     EMAIL          = "EMAIL";
+    private static final String     SMS            = "SMS";
+    private static final String     EVENT_NAME     = "Jazz Night";
+    private static final String     DECLINE_REASON = "Card declined";
+    private static final int        SEATS          = 2;
+    private static final BigDecimal BOOKING_AMOUNT = new BigDecimal("120.00");
+    private static final BigDecimal PAYMENT_AMOUNT = new BigDecimal("240.00");
 
     private final NotificationRepository repository = mock(NotificationRepository.class);
     private final NotificationListener listener = new NotificationListener(repository);
@@ -38,29 +44,29 @@ class NotificationListenerTest {
     @Test
     void bookingConfirmed_persistsAnEmailNotification() {
         listener.on(new BookingConfirmedIntegrationEvent(
-                "evt-0", BOOKING_ID, "cust-1", EVENT_NAME, 2, new BigDecimal("120.00"), CURRENCY));
+                EVENT_ID, BOOKING_ID, CUSTOMER_ID, EVENT_NAME, SEATS, BOOKING_AMOUNT, CURRENCY));
 
         Notification saved = captureNotification();
         assertThat(saved.getBookingId()).isEqualTo(BOOKING_ID);
         assertThat(saved.getChannel()).isEqualTo(EMAIL);
-        assertThat(saved.getMessage()).contains(EVENT_NAME).contains("2");
+        assertThat(saved.getMessage()).contains(EVENT_NAME).contains(String.valueOf(SEATS));
     }
 
     @Test
     void paymentCompleted_persistsAnEmailNotification() {
         listener.on(new PaymentCompletedIntegrationEvent(
-                "evt-1", "pay-1", BOOKING_ID, new BigDecimal("240.00"), CURRENCY));
+                EVENT_ID, PAYMENT_ID, BOOKING_ID, PAYMENT_AMOUNT, CURRENCY));
 
         Notification saved = captureNotification();
         assertThat(saved.getBookingId()).isEqualTo(BOOKING_ID);
         assertThat(saved.getChannel()).isEqualTo(EMAIL);
-        assertThat(saved.getMessage()).contains("240.00");
+        assertThat(saved.getMessage()).contains(PAYMENT_AMOUNT.toPlainString());
     }
 
     @Test
     void paymentFailed_persistsAnSmsNotification() {
         listener.on(new PaymentFailedIntegrationEvent(
-                "evt-2", "pay-2", BOOKING_ID, DECLINE_REASON));
+                EVENT_ID, PAYMENT_ID, BOOKING_ID, DECLINE_REASON));
 
         Notification saved = captureNotification();
         assertThat(saved.getBookingId()).isEqualTo(BOOKING_ID);
