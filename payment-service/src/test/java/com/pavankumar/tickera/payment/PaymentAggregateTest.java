@@ -21,6 +21,8 @@ import java.math.BigDecimal;
 @Tag("unit")
 class PaymentAggregateTest {
 
+    private static final String     PAYMENT_ID         = "p-1";
+    private static final String     BOOKING_ID         = "b-1";
     private static final String     CUSTOMER_ID        = "cust-1";
     private static final String     CURRENCY           = "USD";
     private static final BigDecimal AMOUNT_WITHIN_LIMIT = new BigDecimal("240.00");
@@ -37,21 +39,21 @@ class PaymentAggregateTest {
     @Test
     void chargeWithinLimit_isProcessed() {
         fixture.givenNoPriorActivity()
-                .when(new ProcessPaymentCommand("p-1", "b-1", CUSTOMER_ID, AMOUNT_WITHIN_LIMIT, CURRENCY))
-                .expectEvents(new PaymentProcessedEvent("p-1", "b-1", AMOUNT_WITHIN_LIMIT, CURRENCY));
+                .when(new ProcessPaymentCommand(PAYMENT_ID, BOOKING_ID, CUSTOMER_ID, AMOUNT_WITHIN_LIMIT, CURRENCY))
+                .expectEvents(new PaymentProcessedEvent(PAYMENT_ID, BOOKING_ID, AMOUNT_WITHIN_LIMIT, CURRENCY));
     }
 
     @Test
     void chargeOverLimit_isDeclined() {
         fixture.givenNoPriorActivity()
-                .when(new ProcessPaymentCommand("p-2", "b-2", CUSTOMER_ID, AMOUNT_OVER_LIMIT, CURRENCY))
-                .expectEvents(new PaymentDeclinedEvent("p-2", "b-2", DECLINE_REASON_LIMIT));
+                .when(new ProcessPaymentCommand(PAYMENT_ID, BOOKING_ID, CUSTOMER_ID, AMOUNT_OVER_LIMIT, CURRENCY))
+                .expectEvents(new PaymentDeclinedEvent(PAYMENT_ID, BOOKING_ID, DECLINE_REASON_LIMIT));
     }
 
     @Test
     void nonPositiveAmount_isRejected() {
         fixture.givenNoPriorActivity()
-                .when(new ProcessPaymentCommand("p-3", "b-3", CUSTOMER_ID, AMOUNT_ZERO, CURRENCY))
+                .when(new ProcessPaymentCommand(PAYMENT_ID, BOOKING_ID, CUSTOMER_ID, AMOUNT_ZERO, CURRENCY))
                 .expectException(IllegalArgumentException.class);
     }
 }
