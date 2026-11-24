@@ -51,6 +51,8 @@ class BookingFlowIntegrationTest {
     private static final Duration AWAIT_TIMEOUT  = Duration.ofSeconds(10);
     private static final Duration POLL_TIMEOUT   = Duration.ofMillis(500);
     private static final String   CONSUMER_GROUP = "integration-test";
+    private static final String   POSTGRES_IMAGE = "postgres:16-alpine";
+    private static final String   KAFKA_IMAGE    = "confluentinc/cp-kafka:7.5.1";
 
     private static final String     CUSTOMER_ID = "cust-42";
     private static final String     EVENT_NAME  = "Symphony Gala";
@@ -60,12 +62,12 @@ class BookingFlowIntegrationTest {
 
     @Container
     static final PostgreSQLContainer<?> POSTGRES =
-            new PostgreSQLContainer<>("postgres:16-alpine")
+            new PostgreSQLContainer<>(POSTGRES_IMAGE)
                     .withDatabaseName("booking_db");
 
     @Container
     static final KafkaContainer KAFKA =
-            new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:7.5.1"));
+            new KafkaContainer(DockerImageName.parse(KAFKA_IMAGE));
 
     @DynamicPropertySource
     static void props(DynamicPropertyRegistry registry) {
