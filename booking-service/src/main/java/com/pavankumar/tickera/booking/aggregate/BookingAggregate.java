@@ -31,6 +31,12 @@ import static org.axonframework.modelling.command.AggregateLifecycle.apply;
 @Aggregate
 public class BookingAggregate {
 
+    static final String ERR_SEATS_REQUIRED   = "A booking must reserve at least one seat";
+    static final String ERR_AMOUNT_POSITIVE  = "Booking amount must be positive";
+    static final String ERR_CONFIRM_STATE    = "Only a CREATED booking can be confirmed (was ";
+    static final String ERR_PAY_STATE        = "Only a CONFIRMED booking can be marked paid (was ";
+    static final String ERR_CANCEL_STATE     = "Cannot cancel a booking in state ";
+
     @AggregateIdentifier
     private String bookingId;
     private String customerId;
@@ -47,10 +53,10 @@ public class BookingAggregate {
     @CommandHandler
     public BookingAggregate(CreateBookingCommand cmd) {
         if (cmd.seats() <= 0) {
-            throw new IllegalArgumentException("A booking must reserve at least one seat");
+            throw new IllegalArgumentException(ERR_SEATS_REQUIRED);
         }
         if (cmd.amount() == null || cmd.amount().signum() <= 0) {
-            throw new IllegalArgumentException("Booking amount must be positive");
+            throw new IllegalArgumentException(ERR_AMOUNT_POSITIVE);
         }
         apply(new BookingCreatedEvent(
                 cmd.bookingId(), cmd.customerId(), cmd.eventName(),
@@ -60,8 +66,7 @@ public class BookingAggregate {
     @CommandHandler
     public void handle(ConfirmBookingCommand cmd) {
         if (status != BookingStatus.CREATED) {
-            throw new IllegalStateException(
-                    "Only a CREATED booking can be confirmed (was " + status + ")");
+            throw new IllegalStateException(ERR_CONFIRM_STATE + status + ")");
         }
         apply(new BookingConfirmedEvent(
                 bookingId, customerId, eventName, seats, amount, currency));
@@ -70,8 +75,7 @@ public class BookingAggregate {
     @CommandHandler
     public void handle(MarkBookingPaidCommand cmd) {
         if (status != BookingStatus.CONFIRMED) {
-            throw new IllegalStateException(
-                    "Only a CONFIRMED booking can be marked paid (was " + status + ")");
+            throw new IllegalStateException(ERR_PAY_STATE + status + ")");
         }
         apply(new BookingPaidEvent(bookingId, cmd.paymentId()));
     }
@@ -79,7 +83,7 @@ public class BookingAggregate {
     @CommandHandler
     public void handle(CancelBookingCommand cmd) {
         if (status == BookingStatus.PAID || status == BookingStatus.CANCELLED) {
-            throw new IllegalStateException("Cannot cancel a booking in state " + status);
+            throw new IllegalStateException(ERR_CANCEL_STATE + status);
         }
         apply(new BookingCancelledEvent(bookingId, cmd.reason()));
     }
