@@ -51,6 +51,7 @@ class BookingFlowIntegrationTest {
     private static final Duration AWAIT_TIMEOUT  = Duration.ofSeconds(10);
     private static final Duration POLL_TIMEOUT   = Duration.ofMillis(500);
     private static final String   CONSUMER_GROUP = "integration-test";
+    private static final String   OFFSET_RESET   = "earliest";
     private static final String   POSTGRES_IMAGE = "postgres:16-alpine";
     private static final String   KAFKA_IMAGE    = "confluentinc/cp-kafka:7.5.1";
 
@@ -113,7 +114,7 @@ class BookingFlowIntegrationTest {
         props.putAll(Map.of(
                 ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG,  KAFKA.getBootstrapServers(),
                 ConsumerConfig.GROUP_ID_CONFIG,           CONSUMER_GROUP,
-                ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,  "earliest",
+                ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,  OFFSET_RESET,
                 ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG,   StringDeserializer.class.getName(),
                 ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName()));
         KafkaConsumer<String, String> consumer = new KafkaConsumer<>(props);
