@@ -22,8 +22,9 @@ import static org.axonframework.modelling.command.AggregateLifecycle.apply;
 public class PaymentAggregate {
 
     /** Stubbed authorisation ceiling — charges above this are "declined". */
-    private static final BigDecimal AUTH_LIMIT = new BigDecimal("1000.00");
-    public static final String DECLINE_REASON_LIMIT = "Amount exceeds authorisation limit";
+    private static final BigDecimal AUTH_LIMIT       = new BigDecimal("1000.00");
+    static final String ERR_AMOUNT_NOT_POSITIVE      = "Payment amount must be positive";
+    public static final String DECLINE_REASON_LIMIT  = "Amount exceeds authorisation limit";
 
     @AggregateIdentifier
     private String paymentId;
@@ -35,7 +36,7 @@ public class PaymentAggregate {
     @CommandHandler
     public PaymentAggregate(ProcessPaymentCommand cmd) {
         if (cmd.amount() == null || cmd.amount().signum() <= 0) {
-            throw new IllegalArgumentException("Payment amount must be positive");
+            throw new IllegalArgumentException(ERR_AMOUNT_NOT_POSITIVE);
         }
         if (cmd.amount().compareTo(AUTH_LIMIT) > 0) {
             apply(new PaymentDeclinedEvent(cmd.paymentId(), cmd.bookingId(),
