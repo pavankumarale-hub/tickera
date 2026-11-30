@@ -22,10 +22,11 @@ import java.util.List;
  * is a reaction, the REST surface is for querying.
  */
 @RestController
-@RequestMapping("/api/v1/payments")
+@RequestMapping(PaymentController.BASE_PATH)
 @Tag(name = "Payments", description = "Inspect payment outcomes")
 public class PaymentController {
 
+    static final String BASE_PATH         = "/api/v1/payments";
     private static final String NOT_FOUND_MSG = "Unknown payment ";
 
     private final PaymentSummaryRepository repository;
