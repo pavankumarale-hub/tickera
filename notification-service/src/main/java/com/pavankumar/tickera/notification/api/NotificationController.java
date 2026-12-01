@@ -21,9 +21,11 @@ import java.util.List;
  * (timeline view showing the lifecycle of one booking in order).
  */
 @RestController
-@RequestMapping("/api/v1/notifications")
+@RequestMapping(NotificationController.BASE_PATH)
 @Tag(name = "Notifications", description = "Customer notifications derived from the event stream")
 public class NotificationController {
+
+    static final String BASE_PATH = "/api/v1/notifications";
 
     private final NotificationRepository repository;
 
