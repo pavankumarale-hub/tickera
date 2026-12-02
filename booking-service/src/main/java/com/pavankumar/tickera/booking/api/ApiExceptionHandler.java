@@ -17,6 +17,8 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
+    private static final String ERR_VALIDATION_FALLBACK = "Validation failed";
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail onBadInput(IllegalArgumentException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -38,6 +40,6 @@ public class ApiExceptionHandler {
                 .map(fe -> fe.getField() + " " + fe.getDefaultMessage())
                 .collect(Collectors.joining("; "));
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
-                detail.isEmpty() ? "Validation failed" : detail);
+                detail.isEmpty() ? ERR_VALIDATION_FALLBACK : detail);
     }
 }
