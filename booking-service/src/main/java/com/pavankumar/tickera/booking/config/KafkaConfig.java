@@ -29,8 +29,11 @@ import org.springframework.util.backoff.ExponentialBackOff;
 @Configuration
 public class KafkaConfig {
 
-    private static final int PARTITIONS = 3;
-    private static final short REPLICAS = 1;   // increase to 3 in a multi-broker cluster
+    private static final int    PARTITIONS         = 3;
+    private static final short  REPLICAS           = 1;   // increase to 3 in a multi-broker cluster
+    private static final long   BACKOFF_INITIAL_MS = 1_000L;
+    private static final double BACKOFF_MULTIPLIER = 2.0;
+    private static final int    RETRY_ATTEMPTS     = 3;
 
     @Bean
     public NewTopic bookingEventsTopic() {
@@ -71,8 +74,8 @@ public class KafkaConfig {
     @Bean
     public CommonErrorHandler kafkaErrorHandler(KafkaOperations<?, ?> kafkaTemplate) {
         DeadLetterPublishingRecoverer recoverer = new DeadLetterPublishingRecoverer(kafkaTemplate);
-        ExponentialBackOff backOff = new ExponentialBackOff(1_000L, 2.0);
-        backOff.setMaxAttempts(3);
+        ExponentialBackOff backOff = new ExponentialBackOff(BACKOFF_INITIAL_MS, BACKOFF_MULTIPLIER);
+        backOff.setMaxAttempts(RETRY_ATTEMPTS);
         return new DefaultErrorHandler(recoverer, backOff);
     }
 }
