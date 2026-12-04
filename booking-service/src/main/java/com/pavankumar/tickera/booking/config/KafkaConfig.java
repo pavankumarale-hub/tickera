@@ -45,7 +45,7 @@ public class KafkaConfig {
 
     @Bean
     public NewTopic bookingEventsDlt() {
-        return TopicBuilder.name(KafkaTopics.BOOKING_EVENTS + ".DLT")
+        return TopicBuilder.name(KafkaTopics.BOOKING_EVENTS_DLT)
                 .partitions(PARTITIONS)
                 .replicas(REPLICAS)
                 .build();
@@ -61,7 +61,7 @@ public class KafkaConfig {
 
     @Bean
     public NewTopic paymentEventsDlt() {
-        return TopicBuilder.name(KafkaTopics.PAYMENT_EVENTS + ".DLT")
+        return TopicBuilder.name(KafkaTopics.PAYMENT_EVENTS_DLT)
                 .partitions(PARTITIONS)
                 .replicas(REPLICAS)
                 .build();

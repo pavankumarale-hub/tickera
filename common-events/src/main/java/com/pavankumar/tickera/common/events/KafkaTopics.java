@@ -11,10 +11,12 @@ package com.pavankumar.tickera.common.events;
 public final class KafkaTopics {
 
     /** Booking lifecycle facts published by {@code booking-service}. */
-    public static final String BOOKING_EVENTS = "tickera.booking-events";
+    public static final String BOOKING_EVENTS     = "tickera.booking-events";
+    public static final String BOOKING_EVENTS_DLT = BOOKING_EVENTS + ".DLT";
 
     /** Payment outcomes published by {@code payment-service}. */
-    public static final String PAYMENT_EVENTS = "tickera.payment-events";
+    public static final String PAYMENT_EVENTS     = "tickera.payment-events";
+    public static final String PAYMENT_EVENTS_DLT = PAYMENT_EVENTS + ".DLT";
 
     private KafkaTopics() {
     }
