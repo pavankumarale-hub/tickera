@@ -52,6 +52,7 @@ class BookingFlowIntegrationTest {
     private static final Duration POLL_TIMEOUT   = Duration.ofMillis(500);
     private static final String   CONSUMER_GROUP = "integration-test";
     private static final String   OFFSET_RESET   = "earliest";
+    private static final String   DB_NAME        = "booking_db";
     private static final String   POSTGRES_IMAGE = "postgres:16-alpine";
     private static final String   KAFKA_IMAGE    = "confluentinc/cp-kafka:7.5.1";
 
@@ -64,7 +65,7 @@ class BookingFlowIntegrationTest {
     @Container
     static final PostgreSQLContainer<?> POSTGRES =
             new PostgreSQLContainer<>(POSTGRES_IMAGE)
-                    .withDatabaseName("booking_db");
+                    .withDatabaseName(DB_NAME);
 
     @Container
     static final KafkaContainer KAFKA =
