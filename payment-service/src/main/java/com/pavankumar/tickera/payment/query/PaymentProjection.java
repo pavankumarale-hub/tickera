@@ -26,6 +26,8 @@ public class PaymentProjection {
 
     public static final String  PROCESSING_GROUP = "payment-projection";
     private static final String METRIC_NAME      = "tickera.payment.transitions";
+    private static final String METRIC_TAG       = "to";
+    private static final String METRIC_DESC      = "Cumulative payment state-machine transitions by outcome";
 
     private final PaymentSummaryRepository repository;
     private final Counter completedCounter;
@@ -39,8 +41,8 @@ public class PaymentProjection {
 
     private static Counter transitionCounter(MeterRegistry registry, String toStatus) {
         return Counter.builder(METRIC_NAME)
-                .tag("to", toStatus)
-                .description("Cumulative payment state-machine transitions by outcome")
+                .tag(METRIC_TAG, toStatus)
+                .description(METRIC_DESC)
                 .register(registry);
     }
 

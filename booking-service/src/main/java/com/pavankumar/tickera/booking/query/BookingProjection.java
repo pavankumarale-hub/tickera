@@ -44,6 +44,8 @@ public class BookingProjection {
     public static final String  PROCESSING_GROUP = "booking-projection";
     public static final String  CACHE            = "bookings";
     private static final String METRIC_NAME      = "tickera.booking.transitions";
+    private static final String METRIC_TAG       = "to";
+    private static final String METRIC_DESC      = "Cumulative booking state-machine transitions by target status";
 
     private final BookingSummaryRepository repository;
     private final Cache bookingsCache;
@@ -65,8 +67,8 @@ public class BookingProjection {
 
     private static Counter transitionCounter(MeterRegistry registry, String toStatus) {
         return Counter.builder(METRIC_NAME)
-                .tag("to", toStatus)
-                .description("Cumulative booking state-machine transitions by target status")
+                .tag(METRIC_TAG, toStatus)
+                .description(METRIC_DESC)
                 .register(registry);
     }
 
