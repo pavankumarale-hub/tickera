@@ -24,9 +24,12 @@ import java.time.Duration;
 public class IdempotencyGuard {
 
     private static final Logger log = LoggerFactory.getLogger(IdempotencyGuard.class);
-    private static final Duration TTL        = Duration.ofHours(24);
-    private static final String KEY_PREFIX   = "payment:processed-event:";
-    private static final String METRIC_NAME  = "tickera.payment.idempotency";
+    private static final Duration TTL              = Duration.ofHours(24);
+    private static final String KEY_PREFIX         = "payment:processed-event:";
+    private static final String METRIC_NAME        = "tickera.payment.idempotency";
+    private static final String METRIC_TAG         = "result";
+    private static final String TAG_FIRST_DELIVERY = "first_delivery";
+    private static final String TAG_DUPLICATE      = "duplicate";
 
     private final StringRedisTemplate redis;
     private final Counter firstDeliveryCounter;
@@ -35,11 +38,11 @@ public class IdempotencyGuard {
     public IdempotencyGuard(StringRedisTemplate redis, MeterRegistry registry) {
         this.redis = redis;
         this.firstDeliveryCounter = Counter.builder(METRIC_NAME)
-                .tag("result", "first_delivery")
+                .tag(METRIC_TAG, TAG_FIRST_DELIVERY)
                 .description("Kafka events processed for the first time")
                 .register(registry);
         this.duplicateCounter = Counter.builder(METRIC_NAME)
-                .tag("result", "duplicate")
+                .tag(METRIC_TAG, TAG_DUPLICATE)
                 .description("Kafka redeliveries blocked by the idempotency guard")
                 .register(registry);
     }
