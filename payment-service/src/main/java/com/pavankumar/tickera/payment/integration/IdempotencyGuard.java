@@ -26,6 +26,7 @@ public class IdempotencyGuard {
     private static final Logger log = LoggerFactory.getLogger(IdempotencyGuard.class);
     private static final Duration TTL              = Duration.ofHours(24);
     private static final String KEY_PREFIX         = "payment:processed-event:";
+    private static final String MARKER_VALUE       = "1";
     private static final String METRIC_NAME        = "tickera.payment.idempotency";
     private static final String METRIC_TAG         = "result";
     private static final String TAG_FIRST_DELIVERY = "first_delivery";
@@ -56,7 +57,7 @@ public class IdempotencyGuard {
     public boolean firstDelivery(String eventId) {
         try {
             Boolean set = redis.opsForValue()
-                    .setIfAbsent(KEY_PREFIX + eventId, "1", TTL);
+                    .setIfAbsent(KEY_PREFIX + eventId, MARKER_VALUE, TTL);
             boolean isFirst = Boolean.TRUE.equals(set);
             if (isFirst) {
                 firstDeliveryCounter.increment();
