@@ -1,5 +1,6 @@
 package com.pavankumar.tickera.booking;
 
+import com.pavankumar.tickera.booking.api.BookingController;
 import com.pavankumar.tickera.booking.api.dto.BookingResponse;
 import com.pavankumar.tickera.booking.api.dto.CreateBookingRequest;
 import com.pavankumar.tickera.booking.coreapi.BookingStatus;
@@ -87,18 +88,18 @@ class BookingFlowIntegrationTest {
         CreateBookingRequest request =
                 new CreateBookingRequest(CUSTOMER_ID, EVENT_NAME, SEATS, AMOUNT, CURRENCY);
 
-        BookingResponse created = rest.postForObject("/api/v1/bookings", request, BookingResponse.class);
+        BookingResponse created = rest.postForObject(BookingController.BASE_PATH, request, BookingResponse.class);
         assertThat(created).isNotNull();
         assertThat(created.status()).isEqualTo(BookingStatus.CREATED);
         String id = created.bookingId();
 
         try (KafkaConsumer<String, String> consumer = bookingEventsConsumer()) {
-            rest.postForObject("/api/v1/bookings/{id}/confirm", null, BookingResponse.class, id);
+            rest.postForObject(BookingController.BASE_PATH + "/{id}/confirm", null, BookingResponse.class, id);
 
             // read model catches up (projection is eventually consistent)
             await().atMost(AWAIT_TIMEOUT).untilAsserted(() -> {
                 BookingResponse fetched =
-                        rest.getForObject("/api/v1/bookings/{id}", BookingResponse.class, id);
+                        rest.getForObject(BookingController.BASE_PATH + "/{id}", BookingResponse.class, id);
                 assertThat(fetched.status()).isEqualTo(BookingStatus.CONFIRMED);
             });
 
