@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 public class ApiExceptionHandler {
 
     private static final String ERR_VALIDATION_FALLBACK = "Validation failed";
+    private static final String ERROR_DELIMITER          = "; ";
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail onBadInput(IllegalArgumentException ex) {
@@ -38,7 +39,7 @@ public class ApiExceptionHandler {
     public ProblemDetail onValidation(MethodArgumentNotValidException ex) {
         String detail = ex.getBindingResult().getFieldErrors().stream()
                 .map(fe -> fe.getField() + " " + fe.getDefaultMessage())
-                .collect(Collectors.joining("; "));
+                .collect(Collectors.joining(ERROR_DELIMITER));
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
                 detail.isEmpty() ? ERR_VALIDATION_FALLBACK : detail);
     }
