@@ -12,12 +12,15 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
+    private static final String API_VERSION = "v1";
+    private static final String LICENSE     = "MIT";
+
     @Bean
     public OpenAPI paymentOpenApi() {
         return new OpenAPI().info(new Info()
                 .title("Tickera Payment API")
-                .version("v1")
+                .version(API_VERSION)
                 .description("Read model over payment outcomes (writes are event-driven via Kafka).")
-                .license(new License().name("MIT")));
+                .license(new License().name(LICENSE)));
     }
 }

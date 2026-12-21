@@ -12,12 +12,15 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
+    private static final String API_VERSION = "v1";
+    private static final String LICENSE     = "MIT";
+
     @Bean
     public OpenAPI notificationOpenApi() {
         return new OpenAPI().info(new Info()
                 .title("Tickera Notification API")
-                .version("v1")
+                .version(API_VERSION)
                 .description("Notifications materialised from booking and payment events.")
-                .license(new License().name("MIT")));
+                .license(new License().name(LICENSE)));
     }
 }
