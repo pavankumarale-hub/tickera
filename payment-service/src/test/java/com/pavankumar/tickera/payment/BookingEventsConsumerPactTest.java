@@ -36,11 +36,12 @@ import static org.assertj.core.api.Assertions.assertThat;
         pactVersion = PactSpecVersion.V3)
 class BookingEventsConsumerPactTest {
 
-    private static final String CUSTOMER_ID = "cust-42";
-    private static final String EVENT_NAME  = "Symphony Gala";
-    private static final int    SEATS       = 3;
-    private static final double AMOUNT      = 240.00;
-    private static final String CURRENCY    = "USD";
+    private static final String CUSTOMER_ID            = "cust-42";
+    private static final String EVENT_NAME             = "Symphony Gala";
+    private static final int    SEATS                  = 3;
+    private static final double AMOUNT                 = 240.00;
+    private static final String CURRENCY               = "USD";
+    private static final int    ISO_CURRENCY_CODE_LEN  = 3;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -70,6 +71,6 @@ class BookingEventsConsumerPactTest {
 
         assertThat(event.bookingId()).isNotBlank();
         assertThat(event.amount()).isNotNull();
-        assertThat(event.currency()).hasSize(3);
+        assertThat(event.currency()).hasSize(ISO_CURRENCY_CODE_LEN);
     }
 }
