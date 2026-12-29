@@ -41,6 +41,9 @@ import java.util.UUID;
 public class BookingController {
 
     static final String BASE_PATH    = "/api/v1/bookings";
+    static final String BY_ID_PATH   = "/{bookingId}";
+    static final String CONFIRM_PATH = BY_ID_PATH + "/confirm";
+    static final String CANCEL_PATH  = BY_ID_PATH + "/cancel";
     private static final String NOT_FOUND_MSG = "Unknown booking ";
 
     private final CommandGateway commandGateway;
@@ -68,7 +71,7 @@ public class BookingController {
                         BookingStatus.CREATED, null, Instant.now()));
     }
 
-    @PostMapping("/{bookingId}/confirm")
+    @PostMapping(CONFIRM_PATH)
     @Operation(summary = "Reserve seats and emit BookingConfirmed (starts the payment saga)")
     public ResponseEntity<BookingResponse> confirm(@PathVariable String bookingId) {
         // Read current state before the command so we have booking fields for the
@@ -82,7 +85,7 @@ public class BookingController {
                 BookingStatus.CONFIRMED, null, Instant.now()));
     }
 
-    @PostMapping("/{bookingId}/cancel")
+    @PostMapping(CANCEL_PATH)
     @Operation(summary = "Cancel a booking that has not yet been paid")
     public ResponseEntity<BookingResponse> cancel(@PathVariable String bookingId,
                                                   @Valid @RequestBody CancelBookingRequest request) {
@@ -94,7 +97,7 @@ public class BookingController {
                 BookingStatus.CANCELLED, null, Instant.now()));
     }
 
-    @GetMapping("/{bookingId}")
+    @GetMapping(BY_ID_PATH)
     @Operation(summary = "Fetch a single booking (Redis read-through cache)")
     public BookingResponse get(@PathVariable String bookingId) {
         return BookingResponse.from(requireBooking(bookingId));
