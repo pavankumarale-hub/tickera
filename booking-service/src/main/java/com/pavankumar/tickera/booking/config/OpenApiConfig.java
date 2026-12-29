@@ -12,13 +12,14 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
+    private static final String API_TITLE   = "Tickera Booking API";
     private static final String API_VERSION = "v1";
     private static final String LICENSE     = "MIT";
 
     @Bean
     public OpenAPI bookingOpenApi() {
         return new OpenAPI().info(new Info()
-                .title("Tickera Booking API")
+                .title(API_TITLE)
                 .version(API_VERSION)
                 .description("Command/query API for the event-sourced booking lifecycle.")
                 .license(new License().name(LICENSE)));
