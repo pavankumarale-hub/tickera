@@ -27,6 +27,7 @@ import java.util.List;
 public class PaymentController {
 
     static final String BASE_PATH         = "/api/v1/payments";
+    static final String BY_ID_PATH        = "/{paymentId}";
     private static final String NOT_FOUND_MSG = "Unknown payment ";
 
     private final PaymentSummaryRepository repository;
@@ -35,7 +36,7 @@ public class PaymentController {
         this.repository = repository;
     }
 
-    @GetMapping("/{paymentId}")
+    @GetMapping(BY_ID_PATH)
     @Operation(summary = "Get a payment by id")
     public PaymentResponse get(@PathVariable String paymentId) {
         PaymentSummary summary = repository.findById(paymentId)
