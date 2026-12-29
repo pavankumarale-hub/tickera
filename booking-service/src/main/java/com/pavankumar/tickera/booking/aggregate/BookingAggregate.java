@@ -31,11 +31,11 @@ import static org.axonframework.modelling.command.AggregateLifecycle.apply;
 @Aggregate
 public class BookingAggregate {
 
-    static final String ERR_SEATS_REQUIRED   = "A booking must reserve at least one seat";
-    static final String ERR_AMOUNT_POSITIVE  = "Booking amount must be positive";
-    static final String ERR_CONFIRM_STATE    = "Only a CREATED booking can be confirmed (was ";
-    static final String ERR_PAY_STATE        = "Only a CONFIRMED booking can be marked paid (was ";
-    static final String ERR_CANCEL_STATE     = "Cannot cancel a booking in state ";
+    public static final String ERR_SEATS_REQUIRED   = "A booking must reserve at least one seat";
+    public static final String ERR_AMOUNT_POSITIVE  = "Booking amount must be positive";
+    public static final String ERR_CONFIRM_STATE    = "Only a CREATED booking can be confirmed (was ";
+    public static final String ERR_PAY_STATE        = "Only a CONFIRMED booking can be marked paid (was ";
+    public static final String ERR_CANCEL_STATE     = "Cannot cancel a booking in state ";
 
     @AggregateIdentifier
     private String bookingId;
