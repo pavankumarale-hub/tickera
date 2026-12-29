@@ -23,7 +23,7 @@ public class PaymentAggregate {
 
     /** Stubbed authorisation ceiling — charges above this are "declined". */
     private static final BigDecimal AUTH_LIMIT       = new BigDecimal("1000.00");
-    static final String ERR_AMOUNT_NOT_POSITIVE      = "Payment amount must be positive";
+    public static final String ERR_AMOUNT_NOT_POSITIVE = "Payment amount must be positive";
     public static final String DECLINE_REASON_LIMIT  = "Amount exceeds authorisation limit";
 
     @AggregateIdentifier
