@@ -2,7 +2,6 @@ package com.pavankumar.tickera.payment;
 
 import com.pavankumar.tickera.payment.aggregate.PaymentAggregate;
 import com.pavankumar.tickera.payment.coreapi.commands.ProcessPaymentCommand;
-import static com.pavankumar.tickera.payment.aggregate.PaymentAggregate.DECLINE_REASON_LIMIT;
 import com.pavankumar.tickera.payment.coreapi.events.PaymentEvents.PaymentDeclinedEvent;
 import com.pavankumar.tickera.payment.coreapi.events.PaymentEvents.PaymentProcessedEvent;
 import org.axonframework.test.aggregate.AggregateTestFixture;
@@ -12,6 +11,9 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+
+import static com.pavankumar.tickera.payment.aggregate.PaymentAggregate.DECLINE_REASON_LIMIT;
+import static com.pavankumar.tickera.payment.aggregate.PaymentAggregate.ERR_AMOUNT_NOT_POSITIVE;
 
 /**
  * Given/when/then tests over the payment event stream — no Spring, no database,
@@ -54,6 +56,7 @@ class PaymentAggregateTest {
     void nonPositiveAmount_isRejected() {
         fixture.givenNoPriorActivity()
                 .when(new ProcessPaymentCommand(PAYMENT_ID, BOOKING_ID, CUSTOMER_ID, AMOUNT_ZERO, CURRENCY))
-                .expectException(IllegalArgumentException.class);
+                .expectException(IllegalArgumentException.class)
+                .expectExceptionMessage(ERR_AMOUNT_NOT_POSITIVE);
     }
 }
