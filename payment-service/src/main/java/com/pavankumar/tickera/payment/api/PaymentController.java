@@ -26,8 +26,8 @@ import java.util.List;
 @Tag(name = "Payments", description = "Inspect payment outcomes")
 public class PaymentController {
 
-    static final String BASE_PATH         = "/api/v1/payments";
-    static final String BY_ID_PATH        = "/{paymentId}";
+    public static final String BASE_PATH         = "/api/v1/payments";
+    public static final String BY_ID_PATH        = "/{paymentId}";
     private static final String NOT_FOUND_MSG = "Unknown payment ";
 
     private final PaymentSummaryRepository repository;

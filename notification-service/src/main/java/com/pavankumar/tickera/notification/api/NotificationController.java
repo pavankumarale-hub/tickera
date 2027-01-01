@@ -25,7 +25,7 @@ import java.util.List;
 @Tag(name = "Notifications", description = "Customer notifications derived from the event stream")
 public class NotificationController {
 
-    static final String BASE_PATH = "/api/v1/notifications";
+    public static final String BASE_PATH = "/api/v1/notifications";
 
     private final NotificationRepository repository;
 

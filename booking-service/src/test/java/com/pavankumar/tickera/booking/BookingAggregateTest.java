@@ -1,6 +1,7 @@
 package com.pavankumar.tickera.booking;
 
 import com.pavankumar.tickera.booking.aggregate.BookingAggregate;
+import com.pavankumar.tickera.booking.coreapi.BookingStatus;
 import com.pavankumar.tickera.booking.coreapi.commands.BookingCommands.CancelBookingCommand;
 import com.pavankumar.tickera.booking.coreapi.commands.BookingCommands.ConfirmBookingCommand;
 import com.pavankumar.tickera.booking.coreapi.commands.BookingCommands.CreateBookingCommand;
@@ -55,7 +56,8 @@ class BookingAggregateTest {
     void createBooking_rejectsNonPositiveSeats() {
         fixture.givenNoPriorActivity()
                 .when(new CreateBookingCommand(ID, CUSTOMER_ID, EVENT_NAME, 0, AMOUNT, CURRENCY))
-                .expectException(IllegalArgumentException.class);
+                .expectException(IllegalArgumentException.class)
+                .expectExceptionMessage(BookingAggregate.ERR_SEATS_REQUIRED);
     }
 
     @Test
@@ -75,7 +77,8 @@ class BookingAggregateTest {
     void cannotPayABookingThatWasNeverConfirmed() {
         fixture.given(new BookingCreatedEvent(ID, CUSTOMER_ID, EVENT_NAME, SEATS, AMOUNT, CURRENCY))
                 .when(new MarkBookingPaidCommand(ID, PAYMENT_ID))
-                .expectException(IllegalStateException.class);
+                .expectException(IllegalStateException.class)
+                .expectExceptionMessage(BookingAggregate.ERR_PAY_STATE + BookingStatus.CREATED + ")");
     }
 
     @Test
@@ -85,7 +88,8 @@ class BookingAggregateTest {
                         new BookingConfirmedEvent(ID, CUSTOMER_ID, EVENT_NAME, SEATS, AMOUNT, CURRENCY),
                         new BookingPaidEvent(ID, PAYMENT_ID))
                 .when(new CancelBookingCommand(ID, REASON_CHANGED))
-                .expectException(IllegalStateException.class);
+                .expectException(IllegalStateException.class)
+                .expectExceptionMessage(BookingAggregate.ERR_CANCEL_STATE + BookingStatus.PAID);
     }
 
     @Test
@@ -103,7 +107,8 @@ class BookingAggregateTest {
                         new BookingCreatedEvent(ID, CUSTOMER_ID, EVENT_NAME, SEATS, AMOUNT, CURRENCY),
                         new BookingConfirmedEvent(ID, CUSTOMER_ID, EVENT_NAME, SEATS, AMOUNT, CURRENCY))
                 .when(new ConfirmBookingCommand(ID))
-                .expectException(IllegalStateException.class);
+                .expectException(IllegalStateException.class)
+                .expectExceptionMessage(BookingAggregate.ERR_CONFIRM_STATE + BookingStatus.CONFIRMED + ")");
     }
 
     @Test
@@ -113,6 +118,7 @@ class BookingAggregateTest {
                         new BookingConfirmedEvent(ID, CUSTOMER_ID, EVENT_NAME, SEATS, AMOUNT, CURRENCY),
                         new BookingCancelledEvent(ID, CANCEL_REASON))
                 .when(new CancelBookingCommand(ID, REASON_DUPLICATE))
-                .expectException(IllegalStateException.class);
+                .expectException(IllegalStateException.class)
+                .expectExceptionMessage(BookingAggregate.ERR_CANCEL_STATE + BookingStatus.CANCELLED);
     }
 }

@@ -40,10 +40,10 @@ import java.util.UUID;
 @Tag(name = "Bookings", description = "Create and track ticket bookings")
 public class BookingController {
 
-    static final String BASE_PATH    = "/api/v1/bookings";
-    static final String BY_ID_PATH   = "/{bookingId}";
-    static final String CONFIRM_PATH = BY_ID_PATH + "/confirm";
-    static final String CANCEL_PATH  = BY_ID_PATH + "/cancel";
+    public static final String BASE_PATH    = "/api/v1/bookings";
+    public static final String BY_ID_PATH   = "/{bookingId}";
+    public static final String CONFIRM_PATH = BY_ID_PATH + "/confirm";
+    public static final String CANCEL_PATH  = BY_ID_PATH + "/cancel";
     private static final String NOT_FOUND_MSG = "Unknown booking ";
 
     private final CommandGateway commandGateway;
