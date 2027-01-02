@@ -6,6 +6,9 @@ import com.pavankumar.tickera.common.events.PaymentFailedIntegrationEvent;
 import com.pavankumar.tickera.notification.domain.Notification;
 import com.pavankumar.tickera.notification.domain.NotificationRepository;
 import com.pavankumar.tickera.notification.listener.NotificationListener;
+
+import static com.pavankumar.tickera.notification.listener.NotificationListener.EMAIL;
+import static com.pavankumar.tickera.notification.listener.NotificationListener.SMS;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -30,8 +33,6 @@ class NotificationListenerTest {
     private static final String     PAYMENT_ID     = "pay-1";
     private static final String     CUSTOMER_ID    = "cust-1";
     private static final String     CURRENCY       = "USD";
-    private static final String     EMAIL          = "EMAIL";
-    private static final String     SMS            = "SMS";
     private static final String     EVENT_NAME     = "Jazz Night";
     private static final String     DECLINE_REASON = "Card declined";
     private static final int        SEATS          = 2;

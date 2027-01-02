@@ -29,8 +29,8 @@ public class NotificationListener {
 
     private static final Logger log = LoggerFactory.getLogger(NotificationListener.class);
 
-    private static final String EMAIL = "EMAIL";
-    private static final String SMS   = "SMS";
+    public static final String EMAIL = "EMAIL";
+    public static final String SMS   = "SMS";
 
     private static final String MSG_BOOKING_CONFIRMED = "Your booking for '%s' (%d seat(s)) is confirmed — completing payment.";
     private static final String MSG_PAYMENT_COMPLETED = "Payment of %s %s received — your tickets are secured!";
