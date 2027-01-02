@@ -94,12 +94,12 @@ class BookingFlowIntegrationTest {
         String id = created.bookingId();
 
         try (KafkaConsumer<String, String> consumer = bookingEventsConsumer()) {
-            rest.postForObject(BookingController.BASE_PATH + "/{id}/confirm", null, BookingResponse.class, id);
+            rest.postForObject(BookingController.BASE_PATH + BookingController.CONFIRM_PATH, null, BookingResponse.class, id);
 
             // read model catches up (projection is eventually consistent)
             await().atMost(AWAIT_TIMEOUT).untilAsserted(() -> {
                 BookingResponse fetched =
-                        rest.getForObject(BookingController.BASE_PATH + "/{id}", BookingResponse.class, id);
+                        rest.getForObject(BookingController.BASE_PATH + BookingController.BY_ID_PATH, BookingResponse.class, id);
                 assertThat(fetched.status()).isEqualTo(BookingStatus.CONFIRMED);
             });
 
